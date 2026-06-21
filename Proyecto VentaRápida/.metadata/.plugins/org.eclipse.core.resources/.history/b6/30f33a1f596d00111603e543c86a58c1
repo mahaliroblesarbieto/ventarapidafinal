@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>VentaRápida - TechStore Perú</title>
+</head>
+<body>
+    <h1 th:text="${mensaje}">Mensaje por defecto</h1>
+    <p>Total de categorías registradas: <span th:text="${totalCategorias}">0</span></p>
+</body>
+</html>

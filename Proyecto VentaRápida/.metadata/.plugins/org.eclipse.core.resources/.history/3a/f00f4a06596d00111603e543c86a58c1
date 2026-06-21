@@ -1,0 +1,34 @@
+package pe.edu.cibertec.ventarapida.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import pe.edu.cibertec.ventarapida.service.CategoriaService;
+
+// @Controller (distinto de @RestController) le dice a Spring que
+// los métodos de esta clase devuelven NOMBRES DE VISTAS HTML,
+// no datos JSON directamente. Es la anotación correcta para
+// aplicaciones web tradicionales con Thymeleaf.
+@Controller
+public class HomeController {
+
+    @Autowired
+    private CategoriaService categoriaService;
+
+    // @GetMapping("/") asocia este método con la URL raíz del sitio:
+    // http://localhost:8080/
+    @GetMapping("/")
+    public String home(Model model) {
+        // "Model" es el objeto puente entre el Controller y la vista HTML.
+        // Todo lo que agregues aquí con addAttribute() estará disponible
+        // en el archivo Thymeleaf usando ${nombreDeLaVariable}
+        model.addAttribute("totalCategorias", categoriaService.listarTodas().size());
+        model.addAttribute("mensaje", "Bienvenido a VentaRápida - TechStore Perú S.A.C.");
+
+        // El String que retorna el método es el NOMBRE del archivo HTML
+        // (sin extensión) que Spring buscará en src/main/resources/templates/
+        return "index";
+    }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VentaRápida - Iniciar Sesión</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<div class="contenedor">
+    <!-- IZQUIERDA -->
+    <div class="panel-izq">
+        <div class="marca">
+            <div class="logo-icono">🖥️</div>
+            <div>
+                <h1 class="logo-texto">Venta<span>Rápida</span></h1>
+                <p class="logo-sub">Sistema de Punto de Venta</p>
+                <span class="badge-tienda">TIENDA DE SERVICIOS DE CÓMPUTO</span>
+            </div>
+        </div>
+
+        <h2 class="titulo-promo">Todo en <span>tecnología</span>,<br>todo para ti.</h2>
+        <p class="texto-promo">Administra tus ventas de manera rápida, segura y eficiente.</p>
+
+        <div class="imagen-productos">💻🖥️🎧⌨️🖱️</div>
+
+        <div class="features">
+            <div class="feature"><span class="f-icono">🛡️</span><b>Seguridad</b><small>Tus datos siempre protegidos</small></div>
+            <div class="feature"><span class="f-icono">⚡</span><b>Rápido</b><small>Procesos ágiles para tu negocio</small></div>
+            <div class="feature"><span class="f-icono">🛒</span><b>Fácil de usar</b><small>Interfaz intuitiva y amigable</small></div>
+            <div class="feature"><span class="f-icono">🎧</span><b>Soporte</b><small>Asistencia técnica especializada</small></div>
+        </div>
+    </div>
+
+    <!-- DERECHA -->
+    <div class="panel-der">
+        <div class="avatar">👤</div>
+        <h2 class="titulo-login">Iniciar Sesión</h2>
+        <p class="sub-login">Accede a tu cuenta para continuar</p>
+
+        <div th:if="${param.error}" class="alerta-error">Usuario o contraseña incorrectos</div>
+        <div th:if="${param.logout}" class="alerta-ok">Sesión cerrada correctamente</div>
+
+        <form th:action="@{/login}" method="post">
+            <label>Usuario</label>
+            <div class="campo">
+                <span class="campo-icono">👤</span>
+                <input type="text" name="username" placeholder="Ingresa tu usuario" required autofocus>
+            </div>
+
+            <label>Contraseña</label>
+            <div class="campo">
+                <span class="campo-icono">🔒</span>
+                <input type="password" name="password" placeholder="Ingresa tu contraseña" required>
+            </div>
+
+            <div class="fila-opciones">
+                <label class="recordar"><input type="checkbox" name="remember-me"> Recordarme</label>
+                <a href="#" class="link-azul">¿Olvidó su contraseña?</a>
+            </div>
+
+            <button type="submit" class="btn-ingresar">➜ Ingresar</button>
+        </form>
+
+        <div class="separador"><span>¿No tienes una cuenta?</span></div>
+        <a th:href="@{/usuarios/nuevo}" class="btn-crear">👤+ Crear Usuario</a>
+
+        <div class="caja-recuperar">
+            <span class="rec-icono">🔒</span>
+            <div>
+                <b>¿Olvidó su contraseña?</b>
+                <small>No te preocupes, podemos ayudarte a recuperar el acceso a tu cuenta.</small>
+                <a href="#" class="btn-recuperar">✉️ Recuperar contraseña</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="pie">
+    <div class="categorias">
+        <span>💻 Laptops</span><span>🖥️ PC's</span><span>🖱️ Periféricos</span>
+        <span>🎧 Audio</span><span>⌨️ Accesorios</span><span>⊞ Y más...</span>
+    </div>
+    <p class="copyright">© 2026 VentaRápida - Sistema de Punto de Venta para Tiendas de Cómputo</p>
+</footer>
+</body>
+</html>

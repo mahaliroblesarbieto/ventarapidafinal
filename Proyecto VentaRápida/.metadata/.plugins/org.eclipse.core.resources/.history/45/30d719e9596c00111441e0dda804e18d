@@ -1,0 +1,5 @@
+package pe.edu.cibertec.ventarapida.service;
+
+public class UsuarioService {
+
+}

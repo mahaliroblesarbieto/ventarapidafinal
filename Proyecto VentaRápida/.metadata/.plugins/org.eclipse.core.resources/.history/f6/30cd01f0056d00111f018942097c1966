@@ -1,0 +1,18 @@
+package pe.edu.cibertec.ventarapida;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+// Clase TEMPORAL — solo para generar los hashes BCrypt una vez.
+// La eliminaremos después de usarla.
+public class GeneradorPasswords {
+
+    public static void main(String[] args) {
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+
+        String[] usuarios = {"mahali123", "sherman123", "joahn123", "roy123", "jordy123", "diego123"};
+
+        for (String pass : usuarios) {
+            System.out.println(pass + " -> " + encoder.encode(pass));
+        }
+    }
+}
